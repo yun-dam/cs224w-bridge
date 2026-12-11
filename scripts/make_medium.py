@@ -196,15 +196,11 @@ def convert(image_base):
 
     def slot(m):
         name, alt = m.group(2), html.unescape(m.group(1))
-        if image_base:
-            cap = "" if alt.startswith(("equation", "table", "figure")) and ":" not in alt else alt
-            return (f'<figure><img src="{image_base.rstrip("/")}/{name}" alt="{html.escape(alt)}">'
-                    + (f"<figcaption>{html.escape(cap)}</figcaption>" if cap else "") + "</figure>")
+        if image_base:  # Medium drops <figcaption> on paste, so the caption stays as the italic line below
+            return f'<p><img src="{image_base.rstrip("/")}/{name}" alt="{html.escape(alt)}"></p>'
         return (f'<p class="slot">[Upload image: images/{name}]</p>')
 
     body = re.sub(r'<p><img alt="([^"]*)" src="images/([^"]+)" ?/?></p>', slot, body)
-    if image_base:  # the caption is already in <figcaption>; drop the italic copy that follows
-        body = re.sub(r"(</figure>)\s*<p><em>(Figure|Table) \d+:.*?</em></p>", r"\1", body, flags=re.S)
     page = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Medium paste: BRIDGE</title>
 <style>
@@ -216,7 +212,7 @@ img {{ max-width: 100%; }}
 </style></head><body>
 <!-- the box below is not part of the post: do not copy it -->
 <div class="howto">Select from the title down, copy and paste into a new Medium story.
-{"Images come from " + html.escape(image_base) + "." if image_base else
+{"Images come from " + html.escape(image_base) + "; each caption is the italic line under its image." if image_base else
  "Then replace each yellow box with that file from blog/medium/images/ and move the italic line under it into the image caption."}
 </div>
 {body}
