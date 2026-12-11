@@ -1,4 +1,4 @@
-# Graph Neural Retrieval Contexts for LLM Agents Querying Building Knowledge Graphs
+# BRIDGE: Bridging Large Language Models and Building Knowledge Graphs with Inductive Graph Neural Retrieval
 
 Code, checkpoints and contexts for answering natural-language questions over building knowledge graphs (Brick and
 ASHRAE 223P) with an LLM agent that receives a question-specific context built by graph neural networks, evaluated
