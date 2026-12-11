@@ -161,17 +161,6 @@ executing the gold and synthetic queries. Training takes about 4 hours on one A1
 decoder about 1.4 hours) and also runs on CPU, much slower. Each training command accepts `--max-steps` and
 `--val-max-q` for quick checks.
 
-## Citation
-
-```bibtex
-@article{ko2026gnncontext,
-  title  = {Graph Neural Retrieval Contexts for LLM Agents Querying Building Knowledge Graphs},
-  author = {Ko, Yun-Dam},
-  year   = {2026},
-  note   = {Under review}
-}
-```
-
 ## License
 
 MIT, see `LICENSE`.
