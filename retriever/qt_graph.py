@@ -1,4 +1,4 @@
-"""Query graphs as action sequences over a building's schema graph (the 223P query-template decoder).
+"""Query graphs as action sequences over a building's schema graph (the 223 query-template decoder).
 
 Schema tokens: classes, predicates, named values (IRIs used as objects without outgoing edges), untyped
 intermediate nodes (one per class and predicate) and the LIT / IRI placeholders; schema steps connect them

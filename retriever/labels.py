@@ -7,7 +7,7 @@ For each query the SELECT * rewrite (capped at 5000 rows, 60 s timeout) is execu
   Y_ans   answer nodes (projected IRIs, attribute nodes of projected literals), per column in Y_ans_cols,
   P_inst  the most frequent class-level path (primary types, deepest rule) if the entity edges form a chain,
   P_ast   the query's triple patterns at class level (its length is the hop count).
-Up to 60 executable queries per building are kept (seeded sample); 223P connection-topology queries get
+Up to 60 executable queries per building are kept (seeded sample); 223 connection-topology queries get
 weight 0.5.
 
 python -m retriever.labels [--buildings training] [--procs 8] [--force]
@@ -293,7 +293,7 @@ def label_query(ctx, sparql, timeout=TIMEOUT):
 
 
 def query_weight(stratum, sparql):
-    """223P connection-topology queries (connection points, cnx) count half."""
+    """223 connection-topology queries (connection points, cnx) count half."""
     return 0.5 if (stratum == "s223" and ("cnx" in sparql or "hasConnectionPoint" in sparql)) else 1.0
 
 

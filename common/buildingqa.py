@@ -10,7 +10,7 @@ BUILDINGS = ["TUC_building", "dflexlibs_multizone", "bldg11", "b59"]
 
 
 def stratum(b):
-    """b59 is the ASHRAE 223P building; the other evaluation buildings are Brick."""
+    """b59 is the ASHRAE 223 building; the other evaluation buildings are Brick."""
     return "s223" if b == "b59" else "brick"
 
 

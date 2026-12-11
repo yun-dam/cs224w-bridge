@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ONTO = ROOT / "data" / "BuildingQA" / "bschema" / "ontologies"
 NT_DIR = ROOT / "runs" / "data" / "nt"
 TBOX_BRICK = ONTO / "Brick.ttl"
-TBOX_223P = ONTO / "223p.ttl"
+TBOX_223 = ONTO / "223p.ttl"
 
 ABOX_G = ox.NamedNode("urn:graph:abox")
 TBOX_G = ox.NamedNode("urn:graph:tbox")
@@ -28,8 +28,8 @@ BRICK = "https://brickschema.org/schema/Brick#"
 
 
 def tbox_path(stratum):
-    """Ontology of a building: ASHRAE 223P for stratum "s223", Brick otherwise."""
-    return TBOX_223P if stratum == "s223" else TBOX_BRICK
+    """Ontology of a building: ASHRAE 223 for stratum "s223", Brick otherwise."""
+    return TBOX_223 if stratum == "s223" else TBOX_BRICK
 
 
 def _skolem(term, prefix):

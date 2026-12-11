@@ -4,7 +4,7 @@
   E5  whole-building schema skeleton (retriever.skeleton).
   E9  E5 skeleton plus executed query candidates with sample rows and attribute menus.
 Brick buildings: "deepest" graphs, relation skeleton, GNN beam candidates (gnn_brick), 5000 tokens in total.
-ASHRAE 223P buildings: "specific" graphs, coverage skeleton, query-template candidates (qt_s223, anchors biased
+ASHRAE 223 buildings: "specific" graphs, coverage skeleton, query-template candidates (qt_s223, anchors biased
 by gnn_s223) followed by GNN beam candidates (gnn_s223), 8500 tokens in total.
 
 python -m retriever.contexts [--configs E1 E5 E9] [--buildings ...] [--out runs/contexts/buildingqa]

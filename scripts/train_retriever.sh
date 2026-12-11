@@ -2,8 +2,8 @@
 # Retrain the three retriever checkpoints from the Build2SPARQL training buildings.
 #   data:  source graphs -> cleaned graphs -> graph tensors -> query labels, synthetic queries -> training samples
 #   GNN:   gnn_base -> gnn_brick                       (Brick retriever,  "deepest" typing)
-#          gnn_base -> gnn_s223_base -> gnn_s223        (223P retriever,   "specific" typing)
-#   QT:    qt_base  -> qt_s223                          (223P query-template decoder)
+#          gnn_base -> gnn_s223_base -> gnn_s223        (223 retriever,   "specific" typing)
+#   QT:    qt_base  -> qt_s223                          (223 query-template decoder)
 # Checkpoints: runs/checkpoints/<name>.pt (+ <name>.jsonl training log).
 # Needs data/Build2SPARQL_v1.0/<building>.json (see README) and data/BuildingQA (scripts/setup_data.sh).
 set -euo pipefail

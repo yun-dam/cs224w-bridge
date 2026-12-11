@@ -1,7 +1,7 @@
 # BRIDGE: Bridging Large Language Models and Building Knowledge Graphs with Inductive Graph Neural Retrieval
 
 Code, checkpoints and contexts for answering natural-language questions over building knowledge graphs (Brick and
-ASHRAE 223P) with an LLM agent that receives a question-specific context built by graph neural networks, evaluated
+ASHRAE 223) with an LLM agent that receives a question-specific context built by graph neural networks, evaluated
 on the BuildingQA benchmark.
 
 Context configurations:
@@ -18,7 +18,7 @@ Context configurations:
 ```
 retriever/                  GNN retriever: graphs, training data, models, training, contexts
   paths.py                  file layout, building lists and groups
-  data/buildings.json       training buildings (train / val split, Brick and 223P groups)
+  data/buildings.json       training buildings (train / val split, Brick and 223 groups)
   data/paraphrases.jsonl.gz paraphrased questions of the synthetic training queries
   acquire.py                download the source graphs of the training buildings
   clean.py                  remove embedded ontology terms from a building graph
@@ -28,13 +28,13 @@ retriever/                  GNN retriever: graphs, training data, models, traini
   paraphrase.py             question texts of the synthetic queries
   prep.py                   training samples (gold paths and sibling paths)
   model.py, train.py        NBFNet-QC retriever and its training
-  qt_graph.py, qt_schema.py query actions and schema graph of the 223P query-template decoder
+  qt_graph.py, qt_schema.py query actions and schema graph of the 223 query-template decoder
   qt_labels.py              action-sequence labels
   qt_model.py, qt_train.py  query-template decoder and its training
   retrieve.py               inference graphs, node scores, text-kNN triples (E1), path queries
   skeleton.py               schema skeletons (E5)
   beam.py                   GNN beam-search query candidates and attribute menus
-  qt_decode.py              query-template candidates (223P)
+  qt_decode.py              query-template candidates (223)
   contexts.py               E1 / E5 / E9 contexts of the BuildingQA questions
 common/                     RDF helpers and the BuildingQA question list (shared)
 evaluation/                 evaluation driver (run, score), gold rows, LLM adapters
@@ -107,28 +107,28 @@ bash scripts/prepare_graphs.sh
 bash scripts/make_contexts.sh
 ```
 
-`prepare_graphs.sh` writes the gold rows, cleans the BuildingQA graphs and builds the graph tensors and the 223P
+`prepare_graphs.sh` writes the gold rows, cleans the BuildingQA graphs and builds the graph tensors and the 223
 schema graph; `make_contexts.sh` generates E1, E5 and E9 contexts with the shipped checkpoints into
 `runs/contexts/buildingqa` (`python -m retriever.contexts`) and compares them with `artifacts/contexts`. E1 is
 reproduced exactly and E5 up to tie-breaking in the schema lines. In E9, the candidate queries are largely
 reproduced, while sample rows, example values and coverage counts come from unordered SPARQL results and vary
 between generations.
 
-Brick buildings use `gnn_brick.pt` with GNN beam-search candidates; the 223P building (b59) uses `qt_s223.pt`
+Brick buildings use `gnn_brick.pt` with GNN beam-search candidates; the 223 building (b59) uses `qt_s223.pt`
 for query-template candidates, anchored with `gnn_s223.pt`, followed by the GNN beam-search candidates of
 `gnn_s223.pt`. Other checkpoints can be passed with `--brick-ckpt`, `--s223-ckpt` and `--qt-ckpt`.
 
 ## Training the retriever
 
 The retriever is trained on the Build2SPARQL training buildings (163 buildings: 154 train, 9 validation; 151 Brick
-and 12 ASHRAE 223P, listed in `retriever/data/buildings.json`).
+and 12 ASHRAE 223, listed in `retriever/data/buildings.json`).
 
 Data:
 
 * Build2SPARQL v1.0 questions and gold SPARQL queries: one JSON file per building in `data/Build2SPARQL_v1.0/`.
 * Source graphs: `python -m retriever.acquire` downloads them into `runs/data/ttl/` (BuildGraph from Zenodo, Mortar
   and Brick reference models, compiled open223 models).
-* Ontologies: Brick and 223P from `data/BuildingQA/bschema/ontologies` (`scripts/setup_data.sh`).
+* Ontologies: Brick and 223 from `data/BuildingQA/bschema/ontologies` (`scripts/setup_data.sh`).
 
 Then
 
@@ -140,10 +140,10 @@ runs the whole chain:
 
 1. data: cleaned graphs (`runs/data/clean`), graph tensors in both typings (`runs/graphs`), labels of the gold
    queries (`runs/labels`), synthetic queries (`runs/synth`, `runs/synth_long`), training samples (`runs/prep/brick`,
-   `runs/prep/s223`), 223P decoder schemas and labels (`runs/qt`);
+   `runs/prep/s223`), 223 decoder schemas and labels (`runs/qt`);
 2. GNN: `gnn_base` (all buildings, from scratch) → `gnn_brick` (Brick buildings), and `gnn_base` →
-   `gnn_s223_base` (all buildings, degree-normalised messages) → `gnn_s223` (223P buildings);
-3. query-template decoder: `qt_base` (all buildings) → `qt_s223` (223P buildings).
+   `gnn_s223_base` (all buildings, degree-normalised messages) → `gnn_s223` (223 buildings);
+3. query-template decoder: `qt_base` (all buildings) → `qt_s223` (223 buildings).
 
 Checkpoints and training logs are written to `runs/checkpoints/<name>.pt` and `<name>.jsonl`; `gnn_brick.pt`,
 `gnn_s223.pt` and `qt_s223.pt` correspond to the shipped checkpoints. Use them with
@@ -151,7 +151,7 @@ Checkpoints and training logs are written to `runs/checkpoints/<name>.pt` and `<
 --qt-ckpt runs/checkpoints/qt_s223.pt --out runs/contexts/retrained`.
 
 The two retrievers differ in how an instance's primary type is chosen (`retriever/graph.py`): the Brick retriever
-uses the deepest asserted class, the 223P retriever the most specific one (rarest in the building, keeping
+uses the deepest asserted class, the 223 retriever the most specific one (rarest in the building, keeping
 building-defined subclasses). The synthetic training queries come with paraphrased questions from
 `retriever/data/paraphrases.jsonl.gz`; queries without one there keep their template question, or can be
 paraphrased with Gemini 2.5 Flash (`--llm`, needs `GOOGLE_CLOUD_PROJECT`).

@@ -11,7 +11,7 @@ Every instance gets one primary type, by one of two typing rules:
   deepest   the asserted type with the most ontology ancestors (ties: lexical order); Brick retriever.
   specific  asserted types that are ancestors of another asserted type are dropped; among the rest the rarest
             class of the building, then a building-defined class (absent from the ontology), then the deepest,
-            then lexical order; ASHRAE 223P retriever. It keeps building-specific subclasses that carry no
+            then lexical order; ASHRAE 223 retriever. It keeps building-specific subclasses that carry no
             subClassOf declaration and classes missing from the ontology release.
 
 python -m retriever.graph [--buildings training buildingqa] [--force]

@@ -6,7 +6,7 @@ nodes and answer columns, and, when the query's class-level path P_inst exists i
 the gold path with up to 63 sibling paths (same start class, up to 7 hops) and the instance edges of each step.
 
 Long-path synthetic queries contribute their template question; --paraphrase-long keeps all their phrasings
-for the given buildings (the 223P samples use the group long_paraphrased of retriever/data/buildings.json).
+for the given buildings (the 223 samples use the group long_paraphrased of retriever/data/buildings.json).
 
 python -m retriever.prep --typing deepest --out brick
 python -m retriever.prep --typing specific --paraphrase-long long_paraphrased --out s223

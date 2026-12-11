@@ -2,7 +2,7 @@
 
 Every triple whose SUBJECT is a vocabulary term is dropped, so that embedded ontologies do not become instances.
 A subject is removed if
-  (1) its IRI lies in a vocabulary namespace (Brick, 223P, QUDT, SHACL, OWL, RDF(S), SOSA, ...; for 223P every
+  (1) its IRI lies in a vocabulary namespace (Brick, 223, QUDT, SHACL, OWL, RDF(S), SOSA, ...; for 223 every
       http://data.ashrae.org/standard223* IRI except the instance-data spaces .../data/...), or
   (2) it is typed with a schema type (owl:Class, owl:*Property, owl:Ontology, rdfs:Class, sh:NodeShape, ...), or
   (3) it is a blank node referenced only by removed subjects (iterated to a fixpoint).

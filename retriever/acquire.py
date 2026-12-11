@@ -3,7 +3,7 @@
   BuildGraph (BG_*)        Zenodo record 20015123, buildings.zip
   Mortar Brick buildings   https://brickschema.org/ttl/mortar/<id>.ttl
   Brick reference models   Brick repository examples (tag v1.4.4, v1.5.0-rc1 if absent there)
-  ASHRAE 223P models       open223 models repository, compiled form (<id>.compiled.ttl)
+  ASHRAE 223 models       open223 models repository, compiled form (<id>.compiled.ttl)
 
 The questions and gold SPARQL queries of these buildings come from the Build2SPARQL v1.0 release, which is
 expected in data/Build2SPARQL_v1.0 (one JSON file per building).

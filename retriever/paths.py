@@ -2,8 +2,8 @@
 
 Two kinds of buildings go through the same pipeline:
   * training buildings of Build2SPARQL (lists in retriever/data/buildings.json: the train / val split, the
-    Brick / ASHRAE 223P groups used for the specialised retrievers, and the 223P buildings whose long-path
-    synthetic questions enter the 223P training samples with their paraphrases);
+    Brick / ASHRAE 223 groups used for the specialised retrievers, and the 223 buildings whose long-path
+    synthetic questions enter the 223 training samples with their paraphrases);
   * the BuildingQA evaluation buildings (inference only; their derived files carry a "bq_" prefix).
 
 Command-line tools accept building ids and the group names "training" (train + val), "train", "val", "brick",
@@ -71,14 +71,14 @@ def name(b):
 
 
 def stratum(b):
-    """ "s223" for ASHRAE 223P buildings, "brick" for Brick buildings."""
+    """ "s223" for ASHRAE 223 buildings, "brick" for Brick buildings."""
     if is_eval(b):
         return bq.stratum(b)
     return "s223" if b in buildings()["s223"] else "brick"
 
 
 def ttl(b):
-    """Source Turtle file. 223P training buildings use the compiled open223 model."""
+    """Source Turtle file. 223 training buildings use the compiled open223 model."""
     if is_eval(b):
         return bq.ttl(b)
     return TTL_DIR / (f"{b}.compiled.ttl" if stratum(b) == "s223" else f"{b}.ttl")

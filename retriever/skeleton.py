@@ -3,7 +3,7 @@
 Class-level summary of the graph: primary classes with their relations, target classes (or the named values of
 untyped targets) and edge counts, plus the literal predicates per class.
   relation_skeleton  (Brick)  relations ordered by edge count, then literal predicates per class; 3500 tokens.
-  coverage_skeleton  (223P)   one line per class (most instances first) so that every class and relation of
+  coverage_skeleton  (223)   one line per class (most instances first) so that every class and relation of
                               the graph fits the budget; 5500 tokens.
 """
 import collections

@@ -1,4 +1,4 @@
-"""Query-template candidates for E9 on ASHRAE 223P buildings.
+"""Query-template candidates for E9 on ASHRAE 223 buildings.
 
 The decoder's beam search (width 8) proposes action sequences; the first anchor is biased by
 alpha * log(max GNN node probability among the class's instances). The finished queries (distinct

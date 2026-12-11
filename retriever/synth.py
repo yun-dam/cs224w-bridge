@@ -1,7 +1,7 @@
 """Synthetic multi-column SELECT queries on the training buildings (train and val split only).
 
 A class-level schema of each building (primary types, deepest rule) is sampled by random walks of 0-4 hops
-(223P semantic relations and Brick relations up-weighted, 223P connection topology down-weighted), with an
+(223 semantic relations and Brick relations up-weighted, 223 connection topology down-weighted), with an
 optional second branch from the anchor, plus 1-3 attributes of path entities: a literal (rdfs:label,
 timeseries id, BACnet object name, ...), an untyped IRI value (unit, quantity kind, ...) or one hop through an
 untyped or external-reference node. 3-6 projected columns. Queries are generated and validated on the source
