@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- Source of blog/figures/conditioning.png. Render at 2x:
+     chrome --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1344,546
+            --screenshot=conditioning.png conditioning.html -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; width: 1344px; height: 546px; background: #fff; }
+  svg { font-family: "Segoe UI", Arial, sans-serif; }
+  .ttl { font-size: 23px; font-weight: 600; fill: #1f1f1f; }
+  .sub { font-size: 16.5px; fill: #6b6b6b; }
+  .nd { font-size: 16.5px; font-weight: 600; fill: #1f1f1f; }
+  .cls { font-size: 13.5px; fill: #6b6b6b; }
+  .el { font-size: 14px; fill: #6b6b6b; }
+  .elb { font-size: 14px; fill: #2b74d9; font-weight: 600; }
+  .note { font-size: 15.5px; fill: #1f1f1f; }
+  .stp { font-size: 15.5px; fill: #1f1f1f; }
+  .res { font-size: 17px; fill: #1f1f1f; }
+  .resb { font-size: 17px; fill: #2b74d9; font-weight: 700; }
+</style>
+</head>
+<body>
+<svg width="1344" height="546" viewBox="0 0 1344 546">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a8a395"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2b74d9"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e8743b"/></marker>
+    <symbol id="node" viewBox="0 0 132 52"><rect x="1" y="1" width="130" height="50" rx="10"/></symbol>
+  </defs>
+
+  <!-- ===================== Panel A: encode-then-match ===================== -->
+  <rect x="20" y="16" width="642" height="512" rx="16" fill="#ededec"/>
+  <text x="44" y="56" class="ttl">Encode-then-match</text>
+  <g transform="translate(0,-44)">
+
+  <!-- graph -->
+  <g stroke="#a8a395" stroke-width="2" fill="none" marker-end="url(#g)">
+    <path d="M160 268 L238 196"/><path d="M160 288 L238 352"/>
+    <path d="M370 182 L428 182"/><path d="M370 366 L428 366"/>
+  </g>
+  <text x="168" y="218" class="el">feeds</text><text x="168" y="350" class="el">feeds</text>
+  <text x="376" y="166" class="el">feeds</text><text x="378" y="356" class="el">feeds</text>
+
+  <g>
+    <rect x="40" y="252" width="122" height="52" rx="10" fill="#fff" stroke="#c9c6bc" stroke-width="2"/>
+    <text x="101" y="276" text-anchor="middle" class="nd">AHU-1</text><text x="101" y="295" text-anchor="middle" class="cls">AHU</text>
+    <rect x="240" y="156" width="130" height="52" rx="10" fill="#dfe3e9" stroke="#8a97a8" stroke-width="2"/>
+    <text x="305" y="180" text-anchor="middle" class="nd">VAV-201</text><text x="305" y="199" text-anchor="middle" class="cls">VAV</text>
+    <rect x="240" y="340" width="130" height="52" rx="10" fill="#dfe3e9" stroke="#8a97a8" stroke-width="2"/>
+    <text x="305" y="364" text-anchor="middle" class="nd">VAV-202</text><text x="305" y="383" text-anchor="middle" class="cls">VAV</text>
+    <rect x="430" y="156" width="140" height="52" rx="10" fill="#fff" stroke="#c9c6bc" stroke-width="2"/>
+    <text x="500" y="180" text-anchor="middle" class="nd">Room 201</text><text x="500" y="199" text-anchor="middle" class="cls">HVAC_Zone</text>
+    <rect x="430" y="340" width="140" height="52" rx="10" fill="#fff" stroke="#c9c6bc" stroke-width="2"/>
+    <text x="500" y="364" text-anchor="middle" class="nd">Room 202</text><text x="500" y="383" text-anchor="middle" class="cls">HVAC_Zone</text>
+  </g>
+  <!-- note on look-alikes -->
+  <path d="M384 222 L384 326" stroke="#8a97a8" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="394" y="262" class="note">same class, same</text>
+  <text x="394" y="282" class="note">neighborhood →</text>
+  <text x="394" y="302" class="note">nearly the same state</text>
+
+  <!-- pipeline strip -->
+  <g class="stp">
+    <rect x="40" y="432" width="122" height="44" rx="8" fill="#fff" stroke="#c9c6bc" stroke-width="1.5"/><text x="101" y="459" text-anchor="middle">graph</text>
+    <rect x="196" y="432" width="150" height="44" rx="8" fill="#fff" stroke="#c9c6bc" stroke-width="1.5"/><text x="271" y="459" text-anchor="middle">GNN, once</text>
+    <rect x="380" y="432" width="122" height="44" rx="8" fill="#fff" stroke="#c9c6bc" stroke-width="1.5"/><text x="441" y="459" text-anchor="middle">heads</text>
+    <rect x="536" y="432" width="104" height="44" rx="8" fill="#fff" stroke="#c9c6bc" stroke-width="1.5"/><text x="588" y="459" text-anchor="middle">scores</text>
+  </g>
+  <g stroke="#a8a395" stroke-width="2" marker-end="url(#g)">
+    <path d="M164 454 L192 454"/><path d="M348 454 L376 454"/><path d="M504 454 L532 454"/>
+  </g>
+  <rect x="380" y="512" width="122" height="38" rx="8" fill="#fbe5da" stroke="#e8743b" stroke-width="1.5"/>
+  <text x="441" y="537" text-anchor="middle" class="stp">question q</text>
+  <path d="M441 510 L441 480" stroke="#e8743b" stroke-width="2" marker-end="url(#o)"/>
+
+  </g>
+
+  <!-- ===================== Panel B: question-conditioned ===================== -->
+  <rect x="682" y="16" width="642" height="512" rx="16" fill="#ededec"/>
+  <text x="706" y="56" class="ttl">Question-conditioned</text>
+  <g transform="translate(0,-44)">
+
+  <!-- question seeds -->
+  <rect x="1096" y="104" width="196" height="38" rx="8" fill="#fbe5da" stroke="#e8743b" stroke-width="1.5"/>
+  <text x="1194" y="129" text-anchor="middle" class="stp">q: “…feed Room 201?”</text>
+  <path d="M1170 144 L1170 152" stroke="#e8743b" stroke-width="2" marker-end="url(#o)"/>
+
+  <!-- graph -->
+  <g stroke="#a8a395" stroke-width="2" fill="none" marker-end="url(#g)">
+    <path d="M822 288 L900 352"/><path d="M1032 366 L1090 366"/>
+  </g>
+  <g stroke="#2b74d9" stroke-width="3.5" fill="none" marker-end="url(#b)">
+    <path d="M822 268 L900 196"/><path d="M1032 182 L1090 182"/>
+  </g>
+  <text x="826" y="218" class="elb">feeds</text><text x="830" y="350" class="el">feeds</text>
+  <text x="1036" y="166" class="elb">feeds</text><text x="1040" y="356" class="el">feeds</text>
+
+  <g>
+    <rect x="702" y="252" width="122" height="52" rx="10" fill="#e3ecf9" stroke="#6d9eeb" stroke-width="2"/>
+    <text x="763" y="276" text-anchor="middle" class="nd">AHU-1</text><text x="763" y="295" text-anchor="middle" class="cls">AHU</text>
+    <rect x="902" y="156" width="130" height="52" rx="10" fill="#cfe0f8" stroke="#2b74d9" stroke-width="3"/>
+    <text x="967" y="180" text-anchor="middle" class="nd">VAV-201</text><text x="967" y="199" text-anchor="middle" class="cls">VAV</text>
+    <rect x="902" y="340" width="130" height="52" rx="10" fill="#fff" stroke="#c9c6bc" stroke-width="2"/>
+    <text x="967" y="364" text-anchor="middle" class="nd">VAV-202</text><text x="967" y="383" text-anchor="middle" class="cls">VAV</text>
+    <rect x="1092" y="156" width="140" height="52" rx="10" fill="#fbe5da" stroke="#e8743b" stroke-width="3"/>
+    <text x="1162" y="180" text-anchor="middle" class="nd">Room 201</text><text x="1162" y="199" text-anchor="middle" class="cls">seed</text>
+    <rect x="1092" y="340" width="140" height="52" rx="10" fill="#fff" stroke="#c9c6bc" stroke-width="2"/>
+    <text x="1162" y="364" text-anchor="middle" class="nd">Room 202</text><text x="1162" y="383" text-anchor="middle" class="cls">HVAC_Zone</text>
+  </g>
+  <text x="1046" y="262" class="note">states are relative to q:</text>
+  <text x="1046" y="282" class="note">VAV-201 lights up,</text>
+  <text x="1046" y="302" class="note">VAV-202 stays dark</text>
+
+  <!-- pipeline strip -->
+  <g class="stp">
+    <rect x="702" y="432" width="122" height="44" rx="8" fill="#fff" stroke="#c9c6bc" stroke-width="1.5"/><text x="763" y="459" text-anchor="middle">graph</text>
+    <rect x="858" y="432" width="150" height="44" rx="8" fill="#fff" stroke="#c9c6bc" stroke-width="1.5"/><text x="933" y="459" text-anchor="middle">GNN, per q</text>
+    <rect x="1042" y="432" width="122" height="44" rx="8" fill="#fff" stroke="#c9c6bc" stroke-width="1.5"/><text x="1103" y="459" text-anchor="middle">heads</text>
+    <rect x="1198" y="432" width="104" height="44" rx="8" fill="#fff" stroke="#c9c6bc" stroke-width="1.5"/><text x="1250" y="459" text-anchor="middle">scores</text>
+  </g>
+  <g stroke="#a8a395" stroke-width="2" marker-end="url(#g)">
+    <path d="M826 454 L854 454"/><path d="M1010 454 L1038 454"/><path d="M1166 454 L1194 454"/>
+  </g>
+  <rect x="858" y="512" width="150" height="38" rx="8" fill="#fbe5da" stroke="#e8743b" stroke-width="1.5"/>
+  <text x="933" y="537" text-anchor="middle" class="stp">question q</text>
+  <path d="M933 510 L933 480" stroke="#e8743b" stroke-width="2" marker-end="url(#o)"/>
+  <text x="1018" y="530" class="el">seeds and relation</text>
+  <text x="1018" y="548" class="el">embeddings z_r(q)</text>
+  </g>
+</svg>
+</body>
+</html>

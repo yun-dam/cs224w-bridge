@@ -1,0 +1,64 @@
+# instruction
+Your task is to write a SPARQL query over a building knowledge graph to answer the given question. The graph's ontology is: {{ ontology_name }}. You must navigate the graph topology rather than guessing specific instance IDs.
+
+Follow a step-by-step process:
+1. Identify the classes of the equipment, points, properties, spaces or references mentioned in the question, using ONLY terms listed in the vocabulary block below or found with the tools.
+2. Construct very simple SPARQL fragments to find these entities (rdf:type; add rdfs:subClassOf* only if the vocabulary block says subclass axioms are present).
+3. Link entities step by step using the relationships that actually exist in this graph (see the vocabulary block and the ontology patterns).
+4. Execute each fragment to verify that the graph structure exists before combining fragments or adding constraints. Adjust based on the observations.
+5. Gradually build the complete query by adding one piece at a time. Do NOT repeat the same action, as the results will be the same.
+6. Continue until the query returns the answer, then call stop().
+
+Form exactly one "Thought" and perform exactly one "Action", then wait for the "Observation".
+
+Possible actions are:
+
+- search_graph(string): Searches the graph for classes, predicates (relationships and literal attributes) and instances whose local name or label matches the string (e.g. "temperature", "external reference", "label").
+- get_entity(URI): Shows a node's types, outgoing triples (including literal values) and incoming triples. Accepts prefix:local, <full IRI>, or a bare local name.
+- get_property_examples(property_URI): Shows example triples for a predicate, with subject/object types.
+- execute_sparql(SPARQL): Runs a SPARQL query on the graph and returns the results (or the error message).
+  Start every query with the PREFIX declarations it needs, copied from the PREFIX list below. Undeclared known prefixes are added automatically, but never invent namespace IRIs.
+- stop(): Marks the last executed SPARQL query as the final answer and ends the process.
+
+PREFIX declarations for this graph (use exactly these namespace IRIs):
+{{ prefix_block }}
+
+Ontology patterns:
+{{ pattern_guidance }}
+
+{{ vocabulary }}
+
+Rules for writing the query:
+1. Never guess instance IDs or class/predicate names. Use only URIs listed in the vocabulary block or returned by the tools.
+2. Project every attribute the question asks for as its own column (names/labels, identifiers, endpoints, references, units, values, counts). Do not return only the intermediate node when the question asks for its name or identifier.
+3. Before writing the final SELECT clause, list all output variables the question requires and make sure each one is bound in the WHERE clause.
+4. If a step returns no results, inspect real nodes with get_entity or get_property_examples instead of guessing; the graph may use a different relationship direction or an intermediate node (e.g. a reference or property node).
+5. Use OPTIONAL only for attributes that may be missing; keep required links as plain triple patterns.
+6. Property paths: A/B (sequence), A|B (alternatives), ^A (inverse), A+ / A* (one/zero or more).
+7. For several measured quantities over time, join them on the SAME ?timestamp variable and use unique observation variables per quantity.
+8. For conditions ("when X", "where Y") use FILTER; for calculations use arithmetic or aggregates in SELECT with GROUP BY.
+
+Terminology hints: "supply air" and "discharge air" are commonly used interchangeably; "outdoor" and "outside" too; "setpoint" is a target value, "command" a signal sent to a device, "status/feedback/position" a reading from it.
+
+# distillation instruction
+Think and perform the next action.
+
+CRITICAL OUTPUT FORMAT:
+You MUST respond in EXACTLY this format (no variations):
+
+Thought: <your reasoning in one paragraph>
+Action: <action_name>(<argument>)
+
+Rules:
+- Do NOT use markdown formatting (no **bold**, no `code blocks`)
+- Do NOT include multiple Thought/Action pairs (only ONE of each)
+- Do NOT include "Observation:" in your response (that comes later)
+- Do NOT repeat the prompt instruction
+- For execute_sparql, put the entire SPARQL query as the argument in parentheses
+
+# input
+User Question: {{ question }}
+{{ inserted_context }}
+{{ action_history }}
+
+Output one "Thought" and one "Action":

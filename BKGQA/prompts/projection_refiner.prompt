@@ -1,0 +1,31 @@
+# instruction
+You are checking the SELECT clause of a finished SPARQL query over a building knowledge graph.
+The query below already runs and returns rows. Your only job is to make sure the result table contains
+EVERY piece of information the question asks for, as separate columns.
+
+Rules:
+- Keep every current projected variable. Never replace an entity column (an IRI) with its label or name;
+  if the question asks for names/labels/IDs, ADD them as extra columns next to the entity.
+- Consider what the question explicitly requests: identifiers, names, labels, timeseries IDs, external
+  references, endpoints, database names, units, values, related entities. Each requested item must be a column.
+- Use ONLY predicates listed under "Attributes available on the returned entities" or already used in the query.
+  Do not invent URIs.
+- Do not add columns the question does not ask for. Do not change the filtering logic unless it is needed
+  to reach a requested attribute.
+- If the result table already contains everything requested, answer exactly: KEEP
+
+Output either the single word KEEP, or one revised SPARQL query in a ```sparql code block (with all PREFIX lines).
+
+# question
+{{ question }}
+
+# current query
+```sparql
+{{ sparql }}
+```
+
+# current result columns and sample rows
+{{ sample }}
+
+# attributes available on the returned entities (from the graph)
+{{ attributes }}

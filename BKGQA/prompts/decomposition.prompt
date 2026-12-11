@@ -1,0 +1,74 @@
+# Instruction
+Your task is to decompose a natural language question about a building knowledge graph into structured components. The decomposition will guide an agent that writes a SPARQL query over this graph. The graph may use Brick, ASHRAE 223P, both, or another ontology.
+
+Analyze the user question and extract:
+
+1.  **Entities**: every kind of equipment, point/sensor, property, space/zone, reference or other thing the question needs. Map each one to a term from the VOCABULARY block below (a class, a relationship predicate, or a literal attribute predicate).
+2.  **Output attributes**: every value the answer must show (e.g. names/labels, identifiers, endpoints, units, values, counts). Map each to an attribute or relationship from the vocabulary when possible.
+3.  **Temporal Constraints**: time-related requirements (latest, specific dates, ranges, ...).
+4.  **Aggregations**: aggregation operations needed (COUNT, AVG, MAX, MIN, SUM, ...).
+5.  **Query Intent**: briefly describe the goal.
+
+**Rules:**
+* **Use ONLY the vocabulary below**: every `entity_id` must be a compact URI copied from the VOCABULARY block (or a class/predicate you are certain exists in it). Never invent class or predicate names. If nothing fits, use the closest listed term and say so in `description`.
+* **Be Building-Agnostic**: do NOT use specific instance IDs unless the question explicitly names them; then use `kind: "instance"` and the name as written.
+* **Infer Implicit Entities**: include intermediate things needed to connect the question's terms (e.g. the equipment a point belongs to, the space a sensor is in, the reference node that carries an identifier).
+* {{ timeseries_note }}
+
+# VOCABULARY (the only terms you may map to)
+{{ vocabulary }}
+{{ context }}
+# Output Format
+Return a JSON object with the following structure:
+
+```json
+{
+  "entities": [
+    {
+      "mention": "original text from question",
+      "entity_id": "prefix:Term from the vocabulary",
+      "kind": "class | predicate | attribute | instance",
+      "description": "what this is / why it is needed"
+    }
+  ],
+  "entity_count": <number>,
+  "output_attributes": ["prefix:attribute or short description of each requested output column"],
+  "temporal": {
+    "has_constraint": true/false,
+    "type": "latest | recent_n | oldest_n | trend | range | specific | relative | none",
+    "details": { "limit": N, "start_date": "YYYY-MM-DDTHH:MM:SS", "end_date": "...", "specific_time": "..." }
+  },
+  "aggregation": {
+    "required": true/false,
+    "operations": ["COUNT", "AVG", "MAX", "MIN", "SUM"],
+    "conditions": ["value > X", "group by Y"]
+  },
+  "query_intent": "brief description of the goal"
+}
+```
+
+**Temporal Types:** `latest` (current / most recent), `recent_n` (last N), `oldest_n` (first N), `trend` (over time), `range` (between two times), `specific` (on a given date/time), `relative` (yesterday, last 24 hours), `none`.
+
+# Example (illustrative vocabulary `ex:` - NOT this graph's vocabulary)
+**Input:** "How many temperature sensors are there in each room, and what are the rooms' names?"
+**Output:**
+```json
+{
+  "entities": [
+    { "mention": "temperature sensors", "entity_id": "ex:TemperatureSensor", "kind": "class", "description": "sensor class" },
+    { "mention": "in each room", "entity_id": "ex:locatedIn", "kind": "predicate", "description": "links sensor to its room" },
+    { "mention": "room", "entity_id": "ex:Room", "kind": "class", "description": "room class" }
+  ],
+  "entity_count": 3,
+  "output_attributes": ["ex:name of the room", "count of sensors"],
+  "temporal": { "has_constraint": false, "type": "none", "details": {} },
+  "aggregation": { "required": true, "operations": ["COUNT"], "conditions": ["group by room"] },
+  "query_intent": "Count temperature sensors per room and show room names"
+}
+```
+
+# Input
+User Question: {{ question }}
+
+# Output
+Return only the JSON object, no additional text.

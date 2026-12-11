@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!-- Source of blog/figures/pipeline.png (Figure 2). Render at 2x:
+     chrome --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1344,742
+            --screenshot=pipeline.png pipeline.html -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1344px; height: 742px; background: #fff; font-family: "Segoe UI", Arial, sans-serif; color: #1f1f1f; position: relative; }
+  .col { position: absolute; top: 18px; height: 706px; width: 204px; background: #ededec; border-radius: 16px; }
+  .hd { position: absolute; top: 18px; width: 100%; text-align: center; font-size: 19px; font-weight: 600; }
+  .box { position: absolute; left: 10px; width: 184px; border-radius: 12px; border: 2px solid; text-align: center; padding-top: 14px; }
+  .t { font-size: 19px; font-weight: 600; }
+  .s { font-size: 16.5px; line-height: 1.6; }
+  .m { color: #6b6b6b; }
+  .in { background: #f6f6f4; border-color: #c9c6bc; }
+  .enc { background: #bbc3ce; border-color: #1f3a6b; }
+  .gnn { background: #f0ddd4; border-color: #e8743b; }
+  .gnn2 { background: #edcfc2; border-color: #e8743b; }
+  .cand { background: #e3e9f1; border-color: #6d9eeb; }
+  .ctx { background: #d8e0ea; border-color: #2b74d9; }
+  .agent { background: #f0e1df; border-color: #d45050; }
+  .stack { position: absolute; border-radius: 12px; border-width: 2px; border-style: solid; }
+  svg.arrows { position: absolute; left: 0; top: 0; }
+  table { border-collapse: collapse; margin: 0 auto; font-size: 16px; }
+  th { background: #f0926a; color: #1f1f1f; font-weight: 600; padding: 2px 10px; border: 1px solid #fff; }
+  td { background: #fff; padding: 2px 8px; border: 1px solid #c9c6bc; }
+</style>
+</head>
+<body>
+
+<!-- columns -->
+<div class="col" style="left:40px"><div class="hd">Inputs</div></div>
+<div class="col" style="left:252px"><div class="hd">① Encoding</div></div>
+<div class="col" style="left:464px"><div class="hd">② Grounding</div></div>
+<div class="col" style="left:676px"><div class="hd">③ GNN scoring</div></div>
+<div class="col" style="left:888px"><div class="hd">④ Candidates</div></div>
+<div class="col" style="left:1100px"><div class="hd">⑤ Query and run</div></div>
+
+<!-- Inputs -->
+<div class="box in" style="left:50px; top:96px; height:184px; padding-top:22px">
+  <div class="t">Question</div>
+  <div class="s m" style="font-style:italic; margin-top:12px">“Which VAVs<br>feed Room 201?”</div>
+</div>
+<div class="box in" style="left:50px; top:316px; height:374px; padding-top:100px">
+  <svg width="130" height="80" viewBox="0 0 130 80"><g stroke="#c3c2b7" stroke-width="2"><line x1="15" y1="25" x2="55" y2="12"/><line x1="55" y1="12" x2="98" y2="22"/><line x1="98" y1="22" x2="120" y2="40"/><line x1="15" y1="25" x2="28" y2="60"/><line x1="28" y1="60" x2="85" y2="65"/><line x1="85" y1="65" x2="98" y2="22"/></g><g fill="#c3c2b7"><circle cx="15" cy="25" r="8"/><circle cx="55" cy="12" r="8"/><circle cx="98" cy="22" r="8"/><circle cx="120" cy="40" r="8"/><circle cx="28" cy="60" r="8"/><circle cx="85" cy="65" r="8"/></g></svg>
+  <div class="t" style="margin-top:70px">Building KG</div>
+</div>
+
+<!-- 1 Encoding -->
+<div class="stack enc" style="left:268px; top:96px; width:178px; height:594px; background:#fff"></div>
+<div class="stack enc" style="left:265px; top:100px; width:178px; height:594px; background:#fff"></div>
+<div class="box enc" style="left:262px; top:104px; width:178px; height:590px; padding-top:222px">
+  <div class="t">Text encoder</div>
+  <div class="s" style="margin-top:22px">Question<br>Node labels<br>Relation names</div>
+</div>
+
+<!-- 2 Grounding -->
+<div class="box gnn" style="left:474px; top:96px; height:276px; padding-top:72px">
+  <div class="t">Soft seeding</div>
+  <svg width="140" height="90" viewBox="0 0 140 90" style="margin-top:8px"><g stroke="#c3c2b7" stroke-width="2"><line x1="20" y1="40" x2="62" y2="20"/><line x1="62" y1="20" x2="105" y2="30"/><line x1="20" y1="40" x2="38" y2="75"/><line x1="38" y1="75" x2="92" y2="80"/><line x1="105" y1="30" x2="128" y2="58"/><line x1="62" y1="20" x2="38" y2="75"/></g><g fill="#c3c2b7"><circle cx="20" cy="40" r="8"/><circle cx="62" cy="20" r="8"/><circle cx="38" cy="75" r="8"/><circle cx="128" cy="58" r="8"/></g><g fill="#2b74d9"><circle cx="105" cy="30" r="8"/><circle cx="92" cy="80" r="8"/></g></svg>
+</div>
+<div class="box gnn" style="left:474px; top:400px; height:290px; padding-top:76px">
+  <div class="t">Relation GNN</div>
+  <svg width="110" height="90" viewBox="0 0 110 90" style="margin-top:14px"><g fill="none" stroke="#e8743b" stroke-width="2"><rect x="10" y="10" width="20" height="20" rx="3"/><rect x="80" y="10" width="20" height="20" rx="3"/><rect x="10" y="60" width="20" height="20" rx="3"/><rect x="80" y="60" width="20" height="20" rx="3"/><line x1="30" y1="20" x2="80" y2="20"/><line x1="30" y1="22" x2="80" y2="62"/><line x1="30" y1="70" x2="80" y2="70"/></g><g stroke="#e8743b" stroke-width="2" stroke-dasharray="4 4"><line x1="20" y1="30" x2="20" y2="60"/><line x1="90" y1="30" x2="90" y2="60"/></g></svg>
+</div>
+
+<!-- 3 GNN scoring -->
+<div class="stack gnn2" style="left:694px; top:96px; width:178px; height:340px"></div>
+<div class="stack gnn2" style="left:690px; top:100px; width:178px; height:340px"></div>
+<div class="box gnn2" style="left:686px; top:104px; width:178px; height:336px; padding-top:100px">
+  <div class="t">Entity GNN</div>
+  <svg width="140" height="90" viewBox="0 0 140 90" style="margin-top:8px"><g stroke="#c3c2b7" stroke-width="2"><line x1="18" y1="40" x2="58" y2="18"/><line x1="18" y1="40" x2="36" y2="78"/><line x1="36" y1="78" x2="88" y2="72"/></g><g stroke="#2b74d9" stroke-width="4"><line x1="58" y1="18" x2="98" y2="30"/><line x1="98" y1="30" x2="88" y2="72"/><line x1="98" y1="30" x2="126" y2="52"/></g><g fill="#c3c2b7"><circle cx="18" cy="40" r="8"/><circle cx="58" cy="18" r="8"/><circle cx="36" cy="78" r="8"/></g><g fill="#2b74d9"><circle cx="98" cy="30" r="8"/><circle cx="88" cy="72" r="8"/><circle cx="126" cy="52" r="8"/></g></svg>
+</div>
+<div class="box gnn" style="left:686px; top:470px; width:184px; height:220px; padding-top:56px">
+  <div class="t">Scoring</div>
+  <svg width="110" height="64" viewBox="0 0 110 64" style="margin-top:8px"><g fill="#f0926a"><rect x="12" y="8" width="22" height="52"/><rect x="42" y="32" width="22" height="28"/><rect x="72" y="16" width="22" height="44"/></g><line x1="4" y1="61" x2="106" y2="61" stroke="#c3c2b7" stroke-width="2"/></svg>
+</div>
+
+<!-- 4 Candidates -->
+<div class="box ctx" style="left:898px; top:96px; height:258px; padding-top:52px">
+  <div class="t">Context block</div>
+  <div class="s" style="margin-top:8px">Schema skeleton</div>
+  <div class="s">Query candidates</div>
+  <div class="s">Attribute menus</div>
+</div>
+<div class="box cand" style="left:898px; top:384px; height:116px; padding-top:40px">
+  <div class="t">Compile + run</div>
+</div>
+<div class="box cand" style="left:898px; top:530px; height:160px; padding-top:60px">
+  <div class="t">Beam search</div>
+</div>
+
+<!-- 5 Query and run -->
+<div class="box agent" style="left:1110px; top:96px; height:234px; padding-top:20px">
+  <div class="t">LLM agent</div>
+  <div class="s" style="margin-top:8px; line-height:1.75">Decomposer<br>ReAct loop<br>+ SPARQL tool<br>Fixer, refiner</div>
+</div>
+<div class="s m" style="position:absolute; left:1216px; top:344px">SPARQL</div>
+<div class="box in" style="left:1110px; top:386px; height:142px; padding-top:6px">
+  <svg width="130" height="80" viewBox="0 0 130 80"><g stroke="#c3c2b7" stroke-width="2"><line x1="15" y1="25" x2="55" y2="12"/><line x1="55" y1="12" x2="98" y2="22"/><line x1="98" y1="22" x2="120" y2="40"/><line x1="15" y1="25" x2="28" y2="60"/><line x1="28" y1="60" x2="85" y2="65"/><line x1="85" y1="65" x2="98" y2="22"/></g><g fill="#c3c2b7"><circle cx="15" cy="25" r="8"/><circle cx="55" cy="12" r="8"/><circle cx="98" cy="22" r="8"/><circle cx="120" cy="40" r="8"/><circle cx="28" cy="60" r="8"/><circle cx="85" cy="65" r="8"/></g></svg>
+  <div class="t" style="margin-top:2px">Building KG</div>
+</div>
+<div style="position:absolute; left:1100px; top:578px; width:204px; text-align:center">
+  <div class="t" style="margin-bottom:6px">Answer table</div>
+  <table><tr><th>?vav</th><th>?room</th></tr><tr><td>VAV-201</td><td>Room 201</td></tr></table>
+</div>
+
+<!-- arrows -->
+<svg class="arrows" width="1344" height="742">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c3c2b7"/></marker></defs>
+  <g stroke="#c3c2b7" stroke-width="2.2" fill="none" marker-end="url(#a)">
+    <line x1="235" y1="188" x2="259" y2="188"/>
+    <line x1="235" y1="512" x2="259" y2="512"/>
+    <line x1="441" y1="234" x2="471" y2="234"/>
+    <line x1="441" y1="545" x2="471" y2="545"/>
+    <line x1="659" y1="234" x2="683" y2="234"/>
+    <polyline points="659,440 674,440 674,420 683,420"/>
+    <line x1="775" y1="442" x2="775" y2="466"/>
+    <line x1="871" y1="610" x2="895" y2="610"/>
+    <line x1="990" y1="528" x2="990" y2="503"/>
+    <line x1="990" y1="382" x2="990" y2="357"/>
+    <line x1="1083" y1="212" x2="1107" y2="212"/>
+    <line x1="1202" y1="332" x2="1202" y2="383"/>
+    <line x1="1202" y1="530" x2="1202" y2="572"/>
+  </g>
+</svg>
+</body>
+</html>

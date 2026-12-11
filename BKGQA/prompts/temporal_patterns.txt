@@ -1,0 +1,26 @@
+TEMPORAL PATTERNS GUIDE (timeseries observations in this graph):
+- Observations are linked as: {{ observation_pattern }}
+- Data covers {{ date_range }}. If a date is given WITHOUT a year, assume year {{ default_year }}.
+- Use the variable name ?timestamp for observation times and ?value for observed values.
+- Timestamps are xsd:dateTime literals: "YYYY-MM-DDTHH:MM:SS"^^xsd:dateTime. Do NOT add a timezone 'Z' suffix.
+- Include PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> whenever you use typed date/time literals.
+
+Ranges and comparisons (inclusive start, exclusive end):
+- Between / from-to / during:  FILTER(?timestamp >= "START"^^xsd:dateTime && ?timestamp < "END"^^xsd:dateTime)
+- On a specific date (whole day): FILTER(?timestamp >= "YYYY-MM-DDT00:00:00"^^xsd:dateTime && ?timestamp < "<next day>T00:00:00"^^xsd:dateTime)
+- Before / until / by:  FILTER(?timestamp < "TIME"^^xsd:dateTime)
+- After / since / from: FILTER(?timestamp >= "TIME"^^xsd:dateTime)
+- As of a time (most recent at or before): FILTER(?timestamp <= "TIME"^^xsd:dateTime) ORDER BY DESC(?timestamp) LIMIT 1
+- Exact timestamp: prefer "as of" semantics, because exact matches may not exist.
+
+Ordering keywords:
+- latest / current / most recent / now -> ORDER BY DESC(?timestamp) LIMIT 1
+- last N / recent N -> ORDER BY DESC(?timestamp) LIMIT N
+- first N / oldest N -> ORDER BY ?timestamp LIMIT N
+- over time / trend / history -> ORDER BY ?timestamp (default LIMIT 100 unless a range is given)
+
+Aggregation over time buckets:
+- Per day:  BIND(SUBSTR(STR(?timestamp), 1, 10) AS ?day) ... GROUP BY ?day ORDER BY ?day
+- Per hour: BIND(HOURS(?timestamp) AS ?hour) together with the day ... GROUP BY ?day ?hour ORDER BY ?day ?hour
+
+Multiple quantities at the same time: give each its own observation variable (e.g. ?obs_a, ?obs_b) and join them on the SAME ?timestamp.
