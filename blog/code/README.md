@@ -15,7 +15,7 @@ This folder holds the code behind what the [blog post](../README.md) covers that
 | Methods: from retriever scores to query candidates | [`retriever/beam.py`](../../retriever/beam.py), [`retriever/contexts.py`](../../retriever/contexts.py) |
 | Retriever Evaluation, Step 1 (Table 3) | [`experiments/`](experiments) (below) |
 | Results: Tables 7 and 8 (BRIDGE rows) | [`scripts/run_eval.sh`](../../scripts/run_eval.sh), [`scripts/score.sh`](../../scripts/score.sh); Row-F1 per run in [`results/rowf1_per_run.csv`](../../results/rowf1_per_run.csv) |
-| Figures 2 and 3 | [`figures/pipeline.html`](figures/pipeline.html), [`figures/conditioning.html`](figures/conditioning.html) |
+| Figures 1, 2 and 3 | [`figures/kg_example.html`](figures/kg_example.html), [`figures/pipeline.html`](figures/pipeline.html), [`figures/conditioning.html`](figures/conditioning.html) |
 | Figures 4, 5 and 7 | [`figures/plot_rowf1.py`](figures/plot_rowf1.py), [`figures/plot_baselines.py`](figures/plot_baselines.py), [`figures/plot_gates_schema.py`](figures/plot_gates_schema.py) |
 
 ## Retriever comparison (Table 3)
@@ -59,9 +59,10 @@ python blog/code/figures/plot_baselines.py
 python blog/code/figures/plot_gates_schema.py <gates_building-v3.ttl>
 ```
 
-Figures 2 and 3 are HTML pages rendered at 2x with headless Chrome (1344 × 742 and 1344 × 546 px):
+Figures 1, 2 and 3 are HTML pages rendered at 2x with headless Chrome (1344 × 375, 1344 × 742 and 1344 × 546 px):
 
 ```bash
+chrome --headless=new --force-device-scale-factor=2 --window-size=1344,375 --screenshot=blog/figures/kg_example.png blog/code/figures/kg_example.html
 chrome --headless=new --force-device-scale-factor=2 --window-size=1344,742 --screenshot=blog/figures/pipeline.png blog/code/figures/pipeline.html
 chrome --headless=new --force-device-scale-factor=2 --window-size=1344,546 --screenshot=blog/figures/conditioning.png blog/code/figures/conditioning.html
 ```

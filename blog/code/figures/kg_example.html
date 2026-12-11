@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Source of blog/figures/kg_example.png (Figure 1). Render at 2x:
+     chrome --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1344,375
+            --screenshot=kg_example.png kg_example.html -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; width: 1344px; height: 375px; background: #fff; }
+  svg { font-family: "Segoe UI", Arial, sans-serif; }
+  .nd { font-size: 21px; font-weight: 600; fill: #1f1f1f; }
+  .cls { font-size: 17px; fill: #6b6b6b; }
+  .el { font-size: 17px; fill: #6b6b6b; }
+  .elb { font-size: 17px; fill: #2b74d9; }
+  .box { fill: #fff; stroke: #c9c6bc; stroke-width: 2; }
+  .ans { fill: #e3edf8; stroke: #2b74d9; stroke-width: 3; }
+</style>
+</head>
+<body>
+<svg width="1344" height="375" viewBox="0 0 1344 375">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c3c0b4"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2b74d9"/></marker>
+  </defs>
+
+  <!-- edges -->
+  <g stroke="#c3c0b4" stroke-width="2" fill="none">
+    <path d="M226 194 H288 M288 87 V299"/>
+    <path d="M288 87 H347" marker-end="url(#g)"/>
+    <path d="M288 299 H347" marker-end="url(#g)"/>
+    <path d="M887 87 H981" marker-end="url(#g)"/>
+    <path d="M577 299 H652" marker-end="url(#g)"/>
+    <path d="M887 299 H981" marker-end="url(#g)"/>
+  </g>
+  <path d="M577 87 H652" stroke="#2b74d9" stroke-width="3" fill="none" marker-end="url(#b)"/>
+  <text x="232" y="180" class="el">feeds</text>
+  <text x="588" y="70" class="elb">feeds</text>
+  <text x="894" y="70" class="el">hasPoint</text>
+  <text x="588" y="282" class="el">feeds</text>
+  <text x="894" y="282" class="el">hasPoint</text>
+
+  <!-- nodes: name and Brick class -->
+  <rect x="42" y="145" width="184" height="97" rx="12" class="box"/>
+  <text x="134" y="187" text-anchor="middle" class="nd">AHU-1</text>
+  <text x="134" y="216" text-anchor="middle" class="cls">brick:AHU</text>
+
+  <rect x="349" y="38" width="228" height="97" rx="12" class="ans"/>
+  <text x="463" y="80" text-anchor="middle" class="nd">VAV-201</text>
+  <text x="463" y="109" text-anchor="middle" class="cls">brick:VAV</text>
+  <rect x="654" y="38" width="233" height="97" rx="12" class="box"/>
+  <text x="770" y="80" text-anchor="middle" class="nd">Room 201</text>
+  <text x="770" y="109" text-anchor="middle" class="cls">brick:HVAC_Zone</text>
+  <rect x="983" y="38" width="304" height="97" rx="12" class="box"/>
+  <text x="1135" y="80" text-anchor="middle" class="nd">Temp sensor 201</text>
+  <text x="1135" y="109" text-anchor="middle" class="cls">brick:Temperature_Sensor</text>
+
+  <rect x="349" y="251" width="228" height="97" rx="12" class="box"/>
+  <text x="463" y="293" text-anchor="middle" class="nd">VAV-202</text>
+  <text x="463" y="322" text-anchor="middle" class="cls">brick:VAV</text>
+  <rect x="654" y="251" width="233" height="97" rx="12" class="box"/>
+  <text x="770" y="293" text-anchor="middle" class="nd">Room 202</text>
+  <text x="770" y="322" text-anchor="middle" class="cls">brick:HVAC_Zone</text>
+  <rect x="983" y="251" width="304" height="97" rx="12" class="box"/>
+  <text x="1135" y="293" text-anchor="middle" class="nd">Temp sensor 202</text>
+  <text x="1135" y="322" text-anchor="middle" class="cls">brick:Temperature_Sensor</text>
+</svg>
+</body>
+</html>

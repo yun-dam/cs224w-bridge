@@ -39,7 +39,7 @@ Images come from https://raw.githubusercontent.com/yun-dam/cs224w-bridge/main/bl
 <li><strong>Edges</strong> are typed relations. For example, <code>feeds</code> means air flows from one thing to the other, and <code>hasPoint</code> attaches a sensor to a piece of equipment or a zone.</li>
 <li>Each fact is a triple, such as (VAV-201, feeds, Room 201).</li>
 </ul>
-<figure><img src="https://raw.githubusercontent.com/yun-dam/cs224w-bridge/main/blog/medium/images/01-figure-1.png?v=d98d1da3" alt="Figure 1: A slice of a Brick building knowledge graph. For &quot;Which VAVs feed Room 201?&quot; the answer is VAV-201 (blue); VAV-202 has the same class and neighborhood shape."></figure>
+<figure><img src="https://raw.githubusercontent.com/yun-dam/cs224w-bridge/main/blog/medium/images/01-figure-1.png?v=068fbcb2" alt="Figure 1: A slice of a Brick building knowledge graph. For &quot;Which VAVs feed Room 201?&quot; the answer is VAV-201 (blue); VAV-202 has the same class and neighborhood shape."></figure>
 <p><em>Figure 1: A slice of a Brick building knowledge graph. For "Which VAVs feed Room 201?" the answer is VAV-201 (blue); VAV-202 has the same class and neighborhood shape.</em></p>
 <p>To get an answer, you query this graph in SPARQL, roughly the SQL of KGs. "Which VAVs feed Room 201?" becomes:</p>
 <pre><code>SELECT ?vav WHERE {
