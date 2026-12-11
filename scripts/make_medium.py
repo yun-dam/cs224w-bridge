@@ -18,6 +18,7 @@ Usage: python scripts/make_medium.py [--image-base https://raw.githubusercontent
 Re-run after every change to blog/README.md.
 """
 import argparse
+import hashlib
 import html
 import os
 import re
@@ -94,10 +95,13 @@ def render_table(lines, path, browser):
         src = os.path.join(d, "t.html")
         with open(src, "w", encoding="utf-8") as f:
             f.write(page)
-        subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
+        subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=3",
                         "--window-size=1100,1600", f"--screenshot={os.path.abspath(path)}",
                         "file:///" + src.replace(BS, "/")], check=True, capture_output=True)
     autocrop(path)
+
+
+EQ_CANVAS = 2720
 
 
 def render_math(tex, path):
@@ -106,10 +110,12 @@ def render_math(tex, path):
         for d in "[]()":
             tex = tex.replace(BS + k + d, d)
     rcParams["mathtext.fontset"] = "cm"
-    math_to_image(f"${tex}$", path, prop=FontProperties(size=15), dpi=220)
+    math_to_image(f"${tex}$", path, prop=FontProperties(size=15), dpi=400)
     im = Image.open(path).convert("RGB")
-    canvas = Image.new("RGB", (im.width + 80, im.height + 60), "white")
-    canvas.paste(im, (40, 30))
+    # a fixed 2720 px canvas (4x Medium's ~680 px column): every equation is shown at the same text size, sharply
+    w = max(EQ_CANVAS, im.width + 160)
+    canvas = Image.new("RGB", (w, im.height + 110), "white")
+    canvas.paste(im, ((w - im.width) // 2, 55))
     canvas.save(path)
 
 
@@ -196,8 +202,10 @@ def convert(image_base):
 
     def slot(m):
         name, alt = m.group(2), html.unescape(m.group(1))
-        if image_base:  # Medium drops <figcaption> on paste, so the caption stays as the italic line below
-            return f'<p><img src="{image_base.rstrip("/")}/{name}" alt="{html.escape(alt)}"></p>'
+        if image_base:  # Medium drops <figcaption> on paste, so the caption stays as the italic line below;
+            # ?v=<content hash> makes Medium and GitHub's cache fetch a changed image anew
+            v = hashlib.sha1(open(os.path.join(OUT, "images", name), "rb").read()).hexdigest()[:8]
+            return f'<figure><img src="{image_base.rstrip("/")}/{name}?v={v}" alt="{html.escape(alt)}"></figure>'
         return (f'<p class="slot">[Upload image: images/{name}]</p>')
 
     body = re.sub(r'<p><img alt="([^"]*)" src="images/([^"]+)" ?/?></p>', slot, body)
